@@ -175,10 +175,8 @@ struct VersionInfoDisplay<'a> {
 
 impl VersionInfoDisplay<'_> {
     fn new() -> Self {
-        #[allow(clippy::const_is_empty)]
         let pkg_version = VERSION;
 
-        #[allow(clippy::const_is_empty)]
         let commit_hash = if !build::GIT_CLEAN {
             formatcp!("{}+", build::SHORT_COMMIT)
         } else {
