@@ -17,29 +17,29 @@ eula = false
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-arboard = "3.6.1"
+arboard = "3.7.0"
 bat = { version = "0.26.1", default-features = false, features = [
   "regex-onig",
   "paging",
   "application",
 ] }
-shell-words = "1.1.0"
-which = "8.0.3"
-clap = { version = "4.6.1", features = ["derive"] }
-clap-help = "1.5.0"
-const_format = "0.2.36"
+shell-words = "1.1.1"
+which = "8.0.6"
+clap = { version = "4.6.10", features = ["derive"] }
+clap-help = "1.7.0"
+const_format = "0.2.37"
 human-panic = "2.0.8"
 miette = { version = "7.6.0", features = ["fancy"] }
-owo-colors = { version = "4.3.0", features = ["supports-colors"] }
-serde = { version = "1.0.228", features = ["derive"] }
+owo-colors = { version = "4.4.0", features = ["supports-colors"] }
+serde = { version = "1.0.229", features = ["derive"] }
 # Only the `shadow!` macro runs at runtime. The `build` feature, with git2
 # and jiff, belongs to the build script alone.
 shadow-rs = { version = "2.0.0", default-features = false }
 supports-color = "3.0.2"
 taplo = "0.14.0"
-termimad = "0.35.0"
-thiserror = "2.0.18"
-toml = "1.1.2"
+termimad = "0.35.5"
+thiserror = "2.0.21"
+toml = "1.2.3"
 
 [profile.release]
 lto = true
