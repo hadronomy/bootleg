@@ -5,6 +5,10 @@ updates:
     directory: "/"
     schedule:
       interval: daily
+    # Match `global-min-publish-age` in .cargo/config.toml. Cargo refuses
+    # younger versions, so an update proposed sooner would fail to resolve.
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 10
 
   # Maintain dependencies for GitHub Actions

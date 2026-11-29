@@ -1,0 +1,5 @@
+# Resolve only crate versions published at least three days ago, so a
+# compromised or broken release has time to be found and yanked before
+# `cargo update` picks it up. Versions already in Cargo.lock are kept as is.
+[registry]
+global-min-publish-age = "3 days"
