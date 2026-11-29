@@ -1,4 +1,5 @@
 use std::fmt;
+use std::io::{self, Write};
 use std::process;
 
 use clap::{CommandFactory, Parser};
@@ -90,12 +91,10 @@ impl Args {
     pub fn init_cli() -> Args {
         let args = Self::parse();
         if args.help {
-            Self::print_help();
-            process::exit(0)
+            exit_after_print(Self::print_help());
         }
         if args.version {
-            Self::print_version();
-            process::exit(0)
+            exit_after_print(Self::print_version());
         }
         args
     }
@@ -104,7 +103,7 @@ impl Args {
     ///
     /// The help message is styled using the `clap-help` and
     /// the `termimad` crates.
-    pub fn print_help() {
+    pub fn print_help() -> io::Result<()> {
         let mut printer = Printer::new(Args::command())
             .with("introduction", INTRO)
             .with("options", clap_help::TEMPLATE_OPTIONS_MERGED_VALUE)
@@ -125,11 +124,11 @@ impl Args {
         skin.headers[0].compound_style.set_fg(color);
         skin.bold.set_fg(color);
         skin.italic.set_fg(color);
-        printer.print_help();
+        printer.write_help(&mut io::stdout().lock())
     }
 
     /// Prints the version information for the CLI.
-    pub fn print_version() {
+    pub fn print_version() -> io::Result<()> {
         let mut version_info = VersionInfoDisplay::new();
         let color = Color::Auto;
         if color.supports_color_on(Stream::Stdout) {
@@ -143,7 +142,22 @@ impl Args {
                 eprintln!("{}", text);
             }
         }
-        println!("{}", version_info);
+        writeln!(io::stdout().lock(), "{version_info}")
+    }
+}
+
+/// Ends the process after `--help` or `--version` has been printed.
+///
+/// A closed pipe, as in `bootleg --help | head -1`, means the reader stopped
+/// early on purpose, so it exits successfully like any other Unix filter.
+fn exit_after_print(printed: io::Result<()>) -> ! {
+    match printed {
+        Ok(()) => process::exit(0),
+        Err(error) if error.kind() == io::ErrorKind::BrokenPipe => process::exit(0),
+        Err(error) => {
+            eprintln!("{}: {error}", build::PROJECT_NAME);
+            process::exit(1)
+        }
     }
 }
 
