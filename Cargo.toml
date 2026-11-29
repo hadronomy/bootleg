@@ -33,7 +33,9 @@ human-panic = "2.0.8"
 miette = { version = "7.6.0", features = ["fancy"] }
 owo-colors = { version = "4.3.0", features = ["supports-colors"] }
 serde = { version = "1.0.228", features = ["derive"] }
-shadow-rs = "2.0.0"
+# Only the `shadow!` macro runs at runtime. The `build` feature, with git2
+# and jiff, belongs to the build script alone.
+shadow-rs = { version = "2.0.0", default-features = false }
 supports-color = "3.0.2"
 taplo = "0.14.0"
 termimad = "0.35.0"
