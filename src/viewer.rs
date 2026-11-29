@@ -177,7 +177,7 @@ fn detect_syntax(content: &str) -> Option<&'static str> {
 
     // Only scan the first 1KB to avoid performance hits on large clipboard contents.
     const SCAN_LIMIT: usize = 1024;
-    let snippet = &trimmed[..trimmed.len().min(SCAN_LIMIT)];
+    let snippet = &trimmed[..trimmed.floor_char_boundary(SCAN_LIMIT)];
 
     // Rust
     if snippet.contains("fn main")
@@ -224,4 +224,21 @@ fn detect_syntax(content: &str) -> Option<&'static str> {
     }
 
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::detect_syntax;
+
+    #[test]
+    fn detect_syntax_scans_multibyte_text_across_the_limit() {
+        // "é" is two bytes wide, so it straddles the 1024-byte scan limit.
+        let text = format!("{}é fn main() {{}}", "x".repeat(1023));
+        assert_eq!(detect_syntax(&text), None);
+    }
+
+    #[test]
+    fn detect_syntax_finds_rust_within_the_limit() {
+        assert_eq!(detect_syntax("use std::io;\nfn main() {}"), Some("rust"));
+    }
 }
