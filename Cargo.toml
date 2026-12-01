@@ -18,7 +18,7 @@ eula = false
 
 [dependencies]
 arboard = "3.7.0"
-bat = { version = "0.26.1", default-features = false, features = [
+bat = { version = "0.27.0", default-features = false, features = [
   "regex-onig",
   "paging",
   "application",
