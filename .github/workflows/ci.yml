@@ -60,7 +60,7 @@ jobs:
       # Restores compiled work from the GitHub Actions cache. Pushes to main
       # save an entry, pull requests read it and never write.
       - name: Set up mbx
-        uses: jdx/mr-boxington-action@b3ef673bd77c5426927fe8836c6185cdae04c2dd # v1.7.4
+        uses: jdx/mr-boxington-action@135272c4f3b4a44642b52dab5df66a49403b8dd9 # v1.8.0
         with:
           version: 1.31.0
 
